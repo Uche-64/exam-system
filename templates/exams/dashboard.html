@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My exams{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>My exams</h1>
+  {% if rows %}
+  <table>
+    <tr><th>Exam</th><th>Course</th><th>Opens</th><th>Closes</th><th>Duration</th><th></th></tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.exam.title }}</td>
+      <td>{{ row.exam.course.code }}</td>
+      <td>{{ row.exam.start_time|date:"j M Y, H:i" }}</td>
+      <td>{{ row.exam.end_time|date:"j M Y, H:i" }}</td>
+      <td>{{ row.exam.duration_minutes }} min</td>
+      <td>
+        {% if row.state == "open" %}
+          <form method="post" action="{% url 'start_exam' row.exam.id %}"
+                onsubmit="return confirm('The timer starts as soon as you begin. Start the exam now?');">
+            {% csrf_token %}<button class="btn" type="submit">Start exam</button>
+          </form>
+        {% elif row.state == "in_progress" %}
+          <a class="btn" href="{% url 'take_exam' row.attempt.id %}">Resume</a>
+        {% elif row.state == "submitted" %}
+          <a href="{% url 'result' row.attempt.id %}">View result</a>
+        {% elif row.state == "upcoming" %}
+          <span class="hint">Not open yet</span>
+        {% else %}
+          <span class="hint">Closed</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>You have no published exams yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

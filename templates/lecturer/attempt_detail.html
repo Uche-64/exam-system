@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ student.username }} - {{ exam.title }}{% endblock %}
+{% block content %}
+{% include "lecturer/_styles.html" %}
+<p><a href="{% url 'lecturer_exam' exam.id %}">&larr; {{ exam.title }} results</a></p>
+
+<div class="card">
+  <h1>{{ student.get_full_name|default:student.username }}</h1>
+  <p class="note">
+    {{ student.username }}{% if student.matric_number %} &middot; Matric no. {{ student.matric_number }}{% endif %}
+    &middot; {{ exam.course.code }} &middot; started {{ attempt.started_at|date:"j M Y, H:i" }}
+    {% if attempt.submitted_at %}&middot; submitted {{ attempt.submitted_at|date:"H:i" }}{% else %}&middot; not submitted yet{% endif %}
+  </p>
+  <p>
+    Score: <strong>{% if attempt.score is not None %}{{ attempt.score|floatformat:"-2" }}{% else %}-{% endif %}</strong>
+    &nbsp; Risk: <span class="risk risk-{{ risk.level }}">{{ risk.level }}</span>
+    <span class="note">{{ risk.points }} points</span>
+  </p>
+  {% if risk.breakdown %}
+  <ul>
+    {% for b in risk.breakdown %}
+    <li>{{ b.label }}: {{ b.count }} &times; {{ b.weight }} = {{ b.points }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <p class="note">Flags are hints for review, not proof of cheating. {{ risk_explanation }}</p>
+</div>
+
+<div class="card">
+  <h3>Timeline</h3>
+  {% if timeline %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Time into exam</th><th>Event</th><th>Details</th></tr>
+      {% for t in timeline %}
+      <tr><td>{{ t.offset }}</td><td>{{ t.label }}</td><td>{{ t.text }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p>No flagged events for this attempt.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Answers</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th class="num">#</th><th>Question</th><th>Student's answer</th><th class="num">Result</th><th class="num">Marks</th><th class="num">Time (s)</th></tr>
+      {% for r in review %}
+      <tr>
+        <td class="num">{{ r.number }}</td>
+        <td>{{ r.text|truncatechars:90 }}</td>
+        <td>{{ r.given }}</td>
+        <td class="num">{% if r.correct is None %}-{% elif r.correct %}<span class="ok">Correct</span>{% else %}<span class="bad">Wrong</span>{% endif %}</td>
+        <td class="num">{% if r.marks is not None %}{{ r.marks|floatformat:"-2" }}{% else %}-{% endif %} / {{ r.max }}</td>
+        <td class="num">{{ r.seconds }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

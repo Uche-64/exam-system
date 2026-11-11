@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Lecturer dashboard{% endblock %}
+{% block content %}
+{% include "lecturer/_styles.html" %}
+<div class="card">
+  <h1>Lecturer dashboard</h1>
+  <p class="note">Exams for your courses. Flags are hints for review, not proof of cheating.</p>
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Exam</th><th>Course</th><th>Opens</th><th>Published</th>
+        <th class="num">Submitted</th><th class="num">Average</th><th class="num">Students flagged</th><th></th>
+      </tr>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.exam.title }}</td>
+        <td>{{ row.exam.course.code }}</td>
+        <td>{{ row.exam.start_time|date:"j M Y, H:i" }}</td>
+        <td>{% if row.exam.is_published %}Yes{% else %}No{% endif %}</td>
+        <td class="num">{{ row.exam.submitted_count }} / {{ row.exam.attempt_count }}</td>
+        <td class="num">{% if row.exam.avg_score is not None %}{{ row.exam.avg_score|floatformat:1 }}{% else %}-{% endif %}</td>
+        <td class="num">{{ row.flagged }}</td>
+        <td><a href="{% url 'lecturer_exam' row.exam.id %}">View results</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p>No exams found for your courses yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

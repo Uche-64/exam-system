@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ exam.title }}</h1>
+  <p class="hint">{{ exam.course.code }} - submitted {{ attempt.submitted_at|date:"j M Y, H:i" }}</p>
+  <p class="score">{{ score|floatformat:"-2" }} / {{ total_marks }} <span class="hint">({{ percentage }}%)</span></p>
+  <p>You answered {{ correct_count }} of {{ question_count }} questions correctly.</p>
+  <p class="hint">Correct answers are not shown.</p>
+  <a class="btn" href="{% url 'dashboard' %}">Back to my exams</a>
+</div>
+{% endblock %}

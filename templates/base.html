@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Online Exam System{% endblock %}</title>
+  <style>
+    body{font-family:system-ui,"Segoe UI",Arial,sans-serif;margin:0;background:#f4f6fb;color:#1b1f3b}
+    .topbar{display:flex;justify-content:space-between;align-items:center;background:#1e2761;color:#fff;padding:12px 24px}
+    .topbar a.brand{color:#fff;text-decoration:none;font-weight:700}
+    .container{max-width:900px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border-radius:8px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .narrow{max-width:420px;margin:60px auto}
+    .btn{background:#1e2761;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e6f0}
+    .msg{padding:10px 14px;border-radius:6px;margin-bottom:12px;background:#e8eefc}
+    .msg.error{background:#fde8e8}
+    .inline{display:inline}
+    button.link{background:none;border:0;color:#cadcfc;cursor:pointer;font-size:14px}
+    .timer-bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid #1e2761;padding:10px 16px;display:flex;justify-content:space-between;font-size:18px;margin-bottom:16px}
+    #timer.warn{color:#c0392b}
+    .hint{color:#667;font-size:13px}
+    .option{display:block;padding:6px 0}
+    input[type=text]{width:100%;padding:8px;font-size:15px;box-sizing:border-box}
+    .score{font-size:40px;font-weight:700;margin:8px 0}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}">Online Exam System</a>
+    {% block topbar_right %}
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}
+          <span>{{ user.get_full_name|default:user.username }}</span>
+          <button class="link" type="submit">Log out</button>
+        </form>
+      {% endif %}
+    {% endblock %}
+  </header>
+  <main class="container">
+    {% for message in messages %}
+      <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

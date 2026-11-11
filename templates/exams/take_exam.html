@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }}{% endblock %}
+{% block topbar_right %}{% endblock %}
+{% block content %}
+<div class="timer-bar">
+  <span>{{ exam.title }}</span>
+  <span>Time left: <strong id="timer">--:--</strong> <span class="hint" id="save-status"></span></span>
+</div>
+
+<form id="exam-form" method="post" action="{% url 'submit_exam' attempt.id %}">
+  {% csrf_token %}
+  {% for row in rows %}
+  <div class="card question" data-qid="{{ row.question.id }}" data-type="{{ row.question.question_type }}">
+    <p><strong>Question {{ row.number }}</strong> <span class="hint">({{ row.question.marks }} mark{{ row.question.marks|pluralize }})</span></p>
+    <p>{{ row.question.text|linebreaksbr }}</p>
+    {% if row.question.question_type == "MULTI" %}
+      <p class="hint">Select all that apply.</p>
+      {% for opt in row.options %}
+        <label class="option"><input type="checkbox" name="q_{{ row.question.id }}" value="{{ opt.id }}"{% if opt.id in row.selected_ids %} checked{% endif %}> {{ opt.text }}</label>
+      {% endfor %}
+    {% elif row.question.question_type == "SHORT" %}
+      <input type="text" name="q_{{ row.question.id }}" value="{{ row.text }}" autocomplete="off" placeholder="Type your answer">
+    {% else %}
+      {% for opt in row.options %}
+        <label class="option"><input type="radio" name="q_{{ row.question.id }}" value="{{ opt.id }}"{% if opt.id in row.selected_ids %} checked{% endif %}> {{ opt.text }}</label>
+      {% endfor %}
+    {% endif %}
+  </div>
+  {% endfor %}
+  <button class="btn" type="submit"
+          onclick="return confirm('Submit your exam now? You cannot change your answers afterwards.');">Submit exam</button>
+</form>
+
+<script>
+(function () {
+  const form = document.getElementById("exam-form");
+  const timerEl = document.getElementById("timer");
+  const statusEl = document.getElementById("save-status");
+  const csrf = form.querySelector("[name=csrfmiddlewaretoken]").value;
+  const saveUrl = "{% url 'save_answer' attempt.id %}";
+  const deadline = Date.now() + {{ remaining_seconds }} * 1000;
+  let submitting = false;
+
+  function fmt(total) {
+    const m = Math.floor(total / 60), s = total % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function tick() {
+    const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+    timerEl.textContent = fmt(left);
+    timerEl.classList.toggle("warn", left <= 300);
+    if (left === 0 && !submitting) {
+      submitting = true;
+      statusEl.textContent = "Time is up - submitting...";
+      form.submit();
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+  form.addEventListener("submit", function () { submitting = true; });
+
+  function save(block) {
+    const payload = { question_id: Number(block.dataset.qid), choice_ids: [], text: "" };
+    if (block.dataset.type === "SHORT") {
+      payload.text = block.querySelector("input[type=text]").value;
+    } else {
+      payload.choice_ids = Array.from(block.querySelectorAll("input:checked")).map(function (i) { return Number(i.value); });
+    }
+    statusEl.textContent = "Saving...";
+    fetch(saveUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": csrf },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      statusEl.textContent = r.ok ? "Saved" : (r.status === 403 ? "Not saved - time is up" : "Not saved - try again");
+    }).catch(function () {
+      statusEl.textContent = "Not saved - check your connection";
+    });
+  }
+
+  const pending = {};
+  document.querySelectorAll(".question").forEach(function (block) {
+    block.addEventListener("change", function () { save(block); });
+    if (block.dataset.type === "SHORT") {
+      block.addEventListener("input", function () {
+        clearTimeout(pending[block.dataset.qid]);
+        pending[block.dataset.qid] = setTimeout(function () { save(block); }, 800);
+      });
+    }
+  });
+})();
+</script>
+{% endblock %}

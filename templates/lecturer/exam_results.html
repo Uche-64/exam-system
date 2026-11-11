@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }} - results{% endblock %}
+{% block content %}
+{% include "lecturer/_styles.html" %}
+<p><a href="{% url 'lecturer_dashboard' %}">&larr; All exams</a></p>
+<div class="card">
+  <h1>{{ exam.title }}</h1>
+  <p class="note">
+    {{ exam.course.code }} - {{ exam.course.title }} &middot; {{ exam.duration_minutes }} min &middot;
+    {{ exam.start_time|date:"j M Y, H:i" }} to {{ exam.end_time|date:"j M Y, H:i" }}
+  </p>
+  <a class="btn" href="{% url 'lecturer_exam_csv' exam.id %}">Download CSV</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ summary.submitted }} / {{ summary.attempts }}</b>Submitted</div>
+  <div class="stat"><b>{% if summary.average is not None %}{{ summary.average }}%{% else %}-{% endif %}</b>Average score</div>
+  <div class="stat"><b>{{ summary.flagged }}</b>Students with flags</div>
+  <div class="stat"><b>{{ summary.high }}</b>High risk</div>
+</div>
+
+<div class="card">
+  <h3>Attempts</h3>
+  <p class="note">Sorted by risk. Flags are hints for review, not proof of cheating.</p>
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Student</th><th>Matric no.</th><th>Status</th><th>Score</th>
+        <th class="num">Tab</th><th class="num">Copy/paste</th><th class="num">Fullscreen</th><th class="num">Fast</th>
+        <th>Risk</th><th></th>
+      </tr>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.student.get_full_name|default:row.student.username }}<br><span class="note">{{ row.student.username }}</span></td>
+        <td>{{ row.student.matric_number|default:"-" }}</td>
+        <td>{% if row.submitted %}Submitted{% else %}In progress{% endif %}</td>
+        <td>{% if row.score is not None %}{{ row.score|floatformat:"-2" }} / {{ row.total }}{% if row.percentage is not None %} ({{ row.percentage }}%){% endif %}{% else %}-{% endif %}</td>
+        <td class="num">{{ row.tab }}</td>
+        <td class="num">{{ row.copy }}</td>
+        <td class="num">{{ row.fullscreen }}</td>
+        <td class="num">{{ row.fast }}</td>
+        <td><span class="risk risk-{{ row.risk.level }}">{{ row.risk.level }}</span> <span class="note">{{ row.risk.points }} pts</span></td>
+        <td><a href="{% url 'lecturer_attempt' row.attempt.id %}">Details</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p>No one has started this exam yet.</p>
+  {% endif %}
+  <p class="note">How risk is worked out: {{ risk_explanation }}</p>
+</div>
+
+{% if not_started %}
+<div class="card">
+  <h3>Not started ({{ not_started|length }})</h3>
+  <p>{% for s in not_started %}{{ s.get_full_name|default:s.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+</div>
+{% endif %}
+{% endblock %}

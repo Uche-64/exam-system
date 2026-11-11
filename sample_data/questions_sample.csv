@@ -1,0 +1,14 @@
+topic,type,difficulty,marks,question,option_a,option_b,option_c,option_d,correct,explanation
+SQL,MCQ,EASY,1,Which SQL keyword removes duplicate rows from a result?,ALL,DISTINCT,UNIQUE,GROUP,B,DISTINCT removes duplicate rows from the result set.
+SQL,MCQ,MEDIUM,2,Which clause filters groups after aggregation?,WHERE,HAVING,ORDER BY,LIMIT,B,HAVING filters groups while WHERE filters rows before grouping.
+SQL,MULTI,MEDIUM,2,Select all valid SQL aggregate functions.,COUNT,AVG,JOIN,SUM,"A,B,D",COUNT and AVG and SUM are aggregates. JOIN combines tables.
+SQL,TF,EASY,1,A PRIMARY KEY column can contain NULL values.,,,,,false,Primary keys must be unique and not null.
+SQL,SHORT,EASY,1,What does SQL stand for?,,,,,Structured Query Language,SQL is the standard language for relational databases.
+Normalization,MCQ,MEDIUM,2,Which normal form removes partial dependencies?,1NF,2NF,3NF,BCNF,B,2NF removes dependency on part of a composite key.
+Normalization,MCQ,HARD,3,A relation is in BCNF when every determinant is a what?,Candidate key,Foreign key,Non-key attribute,Composite attribute,A,BCNF requires every determinant to be a candidate key.
+Normalization,TF,MEDIUM,1,Every relation in BCNF is also in 3NF.,,,,,true,BCNF is a stricter form of 3NF.
+Normalization,SHORT,MEDIUM,2,Name the process of organizing tables to reduce redundancy.,,,,,Normalization|Normalisation,Normalization reduces redundancy and update anomalies.
+Transactions,MCQ,EASY,1,In ACID what does the letter A stand for?,Atomicity,Availability,Accuracy,Authorization,A,Atomicity means a transaction happens fully or not at all.
+Transactions,MULTI,MEDIUM,2,Select all properties that are part of ACID.,Atomicity,Consistency,Isolation,Scalability,"A,B,C",ACID is Atomicity Consistency Isolation and Durability.
+Transactions,MCQ,HARD,3,Which problem occurs when a transaction reads uncommitted data from another transaction?,Dirty read,Phantom read,Lost update,Deadlock,A,A dirty read sees changes that may later be rolled back.
+Transactions,SHORT,HARD,3,Which SQL command makes a transaction's changes permanent?,,,,,COMMIT,COMMIT saves the changes of the current transaction.

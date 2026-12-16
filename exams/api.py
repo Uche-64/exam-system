@@ -12,6 +12,7 @@ from django.db.models import Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
@@ -150,6 +151,7 @@ class MeView(APIView):
 
 # ---------------------------------------------------------------- exams
 
+@method_decorator(never_cache, name="dispatch")
 class ExamListView(APIView):
     permission_classes = [IsStudent]
 
@@ -181,6 +183,15 @@ class ExamListView(APIView):
                 "camera_mode": exam.camera_mode,
             })
         return Response(data)
+
+
+@method_decorator(never_cache, name="dispatch")
+class CoursesView(APIView):
+    """The courses the student is enrolled in, so the app can explain an empty exam list."""
+    permission_classes = [IsStudent]
+
+    def get(self, request):
+        return Response([{"code": c.code, "title": c.title} for c in request.user.courses_enrolled.order_by("code")])
 
 
 class StartExamView(APIView):

@@ -1,0 +1,51 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
+  <a href="{% url 'admin:exams_question_changelist' %}">Questions</a> &rsaquo; Import
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p>Upload a .csv or .json file of questions. Our own format works, and so do many public datasets
+     (columns such as Question, A, B, C, D, Answer, Category, Level). Use <strong>Check file</strong> first: it shows what the
+     importer understood and saves nothing. Then choose the file again and press <strong>Import questions</strong>.</p>
+  <p>Questions already in the course (same text) are skipped, so uploading a file twice is safe. If a file has no difficulty column,
+     every question becomes Medium.</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.as_p }}
+    <p>
+      <button type="submit" name="action" value="check" class="button">Check file</button>
+      <button type="submit" name="action" value="import" class="button default">Import questions</button>
+    </p>
+  </form>
+
+  {% if result %}
+  <h2>{% if result.dry_run %}Check result (nothing was saved){% else %}Import finished{% endif %}</h2>
+  <ul>
+    <li>Rows read: {{ result.rows }}</li>
+    <li>{% if result.dry_run %}Questions ready to import{% else %}Questions imported{% endif %}:
+        <strong>{% if result.dry_run %}{{ result.valid }}{% else %}{{ result.created }}{% endif %}</strong></li>
+    <li>Skipped as duplicates: {{ result.duplicates }}</li>
+    <li>Rows with problems: {{ result.error_count }}</li>
+  </ul>
+  {% for message in result.warnings %}<p class="warning">{{ message }}</p>{% endfor %}
+  {% if result.errors %}
+  <h3>Problems</h3>
+  <table>
+    <tr><th>Line</th><th>Problem</th></tr>
+    {% for line, message in result.errors %}<tr><td>{{ line }}</td><td>{{ message }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+  {% if result.preview %}
+  <h3>How the first questions were read</h3>
+  <table>
+    <tr><th>Line</th><th>Type</th><th>Difficulty</th><th>Topic</th><th>Question</th><th>Correct answer</th></tr>
+    {% for p in result.preview %}
+    <tr><td>{{ p.line }}</td><td>{{ p.type }}</td><td>{{ p.difficulty }}</td><td>{{ p.topic }}</td><td>{{ p.text }}</td><td>{{ p.answer }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

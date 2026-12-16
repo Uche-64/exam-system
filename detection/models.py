@@ -11,6 +11,9 @@ class FlagEvent(models.Model):
         COPY_PASTE = "COPY_PASTE", "Copy/paste attempt"
         FULLSCREEN_EXIT = "FULLSCREEN_EXIT", "Left fullscreen"
         FAST_ANSWER = "FAST_ANSWER", "Correct answer faster than reading time"
+        NO_FACE = "NO_FACE", "No face seen by the camera"
+        MULTIPLE_FACES = "MULTIPLE_FACES", "More than one face seen"
+        CAMERA_OFF = "CAMERA_OFF", "Camera stopped or unavailable"
 
     attempt = models.ForeignKey(Attempt, on_delete=models.CASCADE, related_name="flags")
     event_type = models.CharField(max_length=20, choices=EventType.choices)

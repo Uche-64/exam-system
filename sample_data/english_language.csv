@@ -1,0 +1,64 @@
+topic,type,difficulty,marks,question,option_a,option_b,option_c,option_d,correct,explanation
+Grammar,MCQ,EASY,1,Which sentence is grammatically correct?,She doesn't likes coffee.,She don't like coffee.,She doesn't like coffee.,She not like coffee.,C,"With 'she', use 'doesn't' followed by the base verb 'like'."
+Grammar,MCQ,EASY,1,What is the past tense of the verb 'go'?,goed,gone,went,going,C,'Went' is the simple past tense. 'Gone' is the past participle.
+Grammar,TF,EASY,1,"A noun is a word that names a person, place, thing or idea.",,,,,true,This is the basic definition of a noun.
+Grammar,MCQ,MEDIUM,2,Choose the correct word: 'Neither of the boys ___ here.',were,are,have been,is,D,'Neither' takes a singular verb.
+Grammar,SHORT,MEDIUM,2,"Fill in the blank with one word: 'If I ___ you, I would apologise.'",,,,,were,The subjunctive mood uses 'were' for unreal conditions.
+Grammar,MULTI,MEDIUM,2,Select all the words that are adverbs.,beautiful,table,happily,quickly,"C,D",'Beautiful' is an adjective and 'table' is a noun.
+Grammar,MCQ,HARD,3,Which sentence has correct subject-verb agreement?,Each of the students have submitted a form.,Each of the students has submitted a form.,Each of the students are submitting a form.,Each of the student has submitted a form.,B,'Each' is singular and takes 'has'. The noun after 'of the' must be plural.
+Vocabulary,MCQ,EASY,1,Choose the word closest in meaning to 'happy'.,sad,joyful,angry,tired,B,'Joyful' means feeling or showing happiness.
+Vocabulary,MCQ,EASY,1,Choose the antonym (opposite) of 'ancient'.,modern,old,antique,historic,A,"'Ancient' means very old, and 'modern' means of the present time."
+Vocabulary,TF,EASY,1,The word 'benevolent' means kind and generous.,,,,,true,Benevolent describes someone who wishes to do good for others.
+Vocabulary,MCQ,MEDIUM,2,What does 'meticulous' mean?,Easily frightened,Very loud,Careless and hurried,Showing great attention to detail,D,A meticulous person is careful and precise.
+Vocabulary,SHORT,MEDIUM,2,What is the plural of 'criterion'?,,,,,criteria,'Criterion' comes from Greek and its plural is 'criteria'.
+Vocabulary,MULTI,MEDIUM,2,Select all words that are synonyms of 'big'.,large,enormous,huge,tiny,"A,B,C","'Tiny' means very small, the opposite of big."
+Vocabulary,MCQ,HARD,3,What does 'ephemeral' mean?,Lasting for a very short time,Hard to understand,Lasting forever,Extremely powerful,A,Ephemeral things last only a short time.
+Comprehension,MCQ,EASY,1,"Read the passage and answer the question.
+
+The Gambia River flows through the whole country. It is a major source of transport and fish for local communities. In the rainy season the river rises and floods nearby farmland, which makes the soil rich for growing rice.
+
+What makes the soil rich for growing rice?",The flooding of farmland by the river in the rainy season,The fish in the river,The dry season,Transport on the river,A,The passage says the rising river floods the farmland and makes the soil rich.
+Comprehension,TF,EASY,1,"Read the passage and answer the question.
+
+The Gambia River flows through the whole country. It is a major source of transport and fish for local communities. In the rainy season the river rises and floods nearby farmland, which makes the soil rich for growing rice.
+
+According to the passage, the river is used for transport.",,,,,true,The passage calls the river a major source of transport.
+Comprehension,MCQ,EASY,1,"Read the passage and answer the question.
+
+The Gambia River flows through the whole country. It is a major source of transport and fish for local communities. In the rainy season the river rises and floods nearby farmland, which makes the soil rich for growing rice.
+
+In the passage, the word 'rich' (describing the soil) means:",very dry,hard to dig,full of the things plants need to grow,expensive,C,Here 'rich' describes soil that is good for growing crops.
+Comprehension,SHORT,MEDIUM,2,"Read the passage and answer the question.
+
+The Gambia River flows through the whole country. It is a major source of transport and fish for local communities. In the rainy season the river rises and floods nearby farmland, which makes the soil rich for growing rice.
+
+Besides transport, what does the river provide for local communities? Answer in one word.",,,,,fish,The passage names transport and fish.
+Comprehension,MCQ,MEDIUM,2,"Read the passage and answer the question.
+
+Amina studied every evening for two weeks before the exam. On the day, she felt calm and answered every question with confidence. When the results came out, she was not surprised to find that she had passed with distinction.
+
+Why was Amina not surprised by her results?",She had prepared carefully,Her friends helped her,The exam was very short,She had seen the questions earlier,A,She studied every evening for two weeks.
+Comprehension,MULTI,MEDIUM,2,"Read the passage and answer the question.
+
+Amina studied every evening for two weeks before the exam. On the day, she felt calm and answered every question with confidence. When the results came out, she was not surprised to find that she had passed with distinction.
+
+Select all the words that describe Amina in the passage.",careless,confident,unprepared,hardworking,"B,D",She studied hard and answered with confidence.
+Comprehension,MCQ,HARD,3,"Read the passage and answer the question.
+
+Amina studied every evening for two weeks before the exam. On the day, she felt calm and answered every question with confidence. When the results came out, she was not surprised to find that she had passed with distinction.
+
+Which statement can be inferred from the passage?",Amina failed an earlier exam,The exam was easy for everyone,Amina studied only in the mornings,Amina's steady preparation helped her succeed,D,The passage links her preparation to her result without stating the other options.
+Punctuation and Spelling,MCQ,EASY,1,Which sentence is punctuated correctly?,"What time is it!,",What time is it.,"What time is it,",What time is it?,D,A direct question ends with a question mark.
+Punctuation and Spelling,MCQ,EASY,1,Which word is spelled correctly?,necessary,necesary,neccessary,nessecary,A,Necessary has one 'c' and two 's'.
+Punctuation and Spelling,TF,EASY,1,A sentence should begin with a capital letter.,,,,,true,Every sentence starts with a capital letter.
+Punctuation and Spelling,MCQ,MEDIUM,2,Which sentence uses the apostrophe correctly?,The children toy's were scattered on the floor.,The childrens' toys were scattered on the floor.,The children's toys were scattered on the floor.,The childrens toys were scattered on the floor.,C,"'Children' is already plural, so possession is shown with 's."
+Punctuation and Spelling,SHORT,MEDIUM,2,Write the correct spelling of this word: 'recieve',,,,,receive,"'I' before 'e', except after 'c'."
+Punctuation and Spelling,MULTI,MEDIUM,2,Select all the words that are spelled correctly.,separate,accomodate,occurence,definitely,"A,D",The correct spellings are 'accommodate' and 'occurrence'.
+Punctuation and Spelling,MCQ,HARD,3,Which sentence is correct?,"It's a lovely day, and the dog wagged its tail.","It's a lovely day, and the dog wagged it's tail.","Its a lovely day, and the dog wagged its tail.","Its a lovely day, and the dog wagged it's tail.",A,'It's' means 'it is'. 'Its' shows possession.
+Writing and Composition,MCQ,EASY,1,Which part of an essay usually contains the thesis statement (the main argument)?,The bibliography,The appendix,The conclusion,The introduction,D,The thesis is normally stated at the end of the introduction.
+Writing and Composition,MCQ,EASY,1,A formal letter that begins 'Dear Sir/Madam' should end with:,Yours faithfully,See you soon,Cheers,Best wishes,A,"In British English, 'Yours faithfully' is used when you do not know the person's name."
+Writing and Composition,TF,EASY,1,A paragraph should usually focus on one main idea.,,,,,true,Each paragraph develops a single idea.
+Writing and Composition,MCQ,MEDIUM,2,What is the purpose of a topic sentence?,It lists the sources used,It states the main idea of the paragraph,It ends the whole essay,It repeats the title,B,The topic sentence tells the reader what the paragraph is about.
+Writing and Composition,SHORT,MEDIUM,2,What is the term for presenting someone else's work as your own?,,,,,plagiarism,Plagiarism is copying another person's work without credit.
+Writing and Composition,MULTI,MEDIUM,2,Select all the words that are transition words.,table,moreover,however,therefore,"B,C,D",Transition words connect ideas. 'Table' is a noun.
+Writing and Composition,MCQ,HARD,3,Which sentence is written in a formal tone?,Send me the details ASAP!,"Hey, can u send the details?",Gimme the details when you can.,I would be grateful if you could send me the details.,D,Formal writing is polite and avoids slang and abbreviations.

@@ -10,6 +10,9 @@ CLIENT_EVENT_TYPES = {
     FlagEvent.EventType.TAB_SWITCH,
     FlagEvent.EventType.COPY_PASTE,
     FlagEvent.EventType.FULLSCREEN_EXIT,
+    FlagEvent.EventType.NO_FACE,
+    FlagEvent.EventType.MULTIPLE_FACES,
+    FlagEvent.EventType.CAMERA_OFF,
 }
 MAX_EVENTS_PER_ATTEMPT = 500
 MAX_DETAIL_CHARS = 500

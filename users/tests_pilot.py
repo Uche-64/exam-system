@@ -41,6 +41,14 @@ class PilotUsersTests(TestCase):
         with self.assertRaises(CommandError):
             call_command("create_pilot_users", count=1, course="NOPE", out="unused.csv", stdout=StringIO())
 
+    def test_existing_students_can_be_enrolled_in_another_course(self):
+        self.run_command(count=3, prefix="pilot", course="CSC315")
+        other = Course.objects.create(code="CSC201", title="Data Structures", lecturer=self.course.lecturer)
+        call_command("create_pilot_users", count=3, prefix="pilot", course="CSC201",
+                     out="unused.csv", stdout=StringIO())
+        self.assertEqual(other.students.count(), 3)
+        self.assertFalse(os.path.exists("unused.csv"))  # nothing new, so no file is written
+
 
 class HealthCheckTests(TestCase):
     def test_healthz_is_ok(self):

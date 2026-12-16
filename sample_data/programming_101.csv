@@ -1,0 +1,98 @@
+topic,type,difficulty,marks,question,option_a,option_b,option_c,option_d,correct,explanation
+Programming Basics,MCQ,EASY,1,Which is a valid variable name in Python?,2total,total_score,total-score,total score,B,Names cannot start with a digit or contain hyphens or spaces.
+Programming Basics,MCQ,EASY,1,What is the data type of the value 3.14?,str,float,int,bool,B,Numbers with a decimal point are floats.
+Programming Basics,TF,EASY,1,A compiler translates a whole program into machine code before it runs.,,,,,true,"An interpreter, in contrast, translates and runs line by line."
+Programming Basics,MCQ,MEDIUM,2,"What does this Python code print?
+
+print(7 // 2)",4,2,3.5,3,D,// is floor division and gives the whole-number part of the result.
+Programming Basics,SHORT,MEDIUM,2,"What does this Python code print?
+
+print(10 % 3)",,,,,1,% gives the remainder: 10 = 3 x 3 + 1.
+Programming Basics,MULTI,MEDIUM,2,Select all numeric types in Python.,float,complex,int,str,"A,B,C",A str holds text.
+Programming Basics,MCQ,HARD,3,"What does this Python code print?
+
+print(0.1 + 0.2 == 0.3)",0.3,False,Error,True,B,"Floating-point numbers cannot store 0.1 and 0.2 exactly, so the sum is slightly different from 0.3."
+Control Flow and Loops,MCQ,EASY,1,Which keyword starts a conditional statement in Python?,if,switch,when,check,A,"Python uses if, elif and else."
+Control Flow and Loops,MCQ,EASY,1,"What does this Python code print?
+
+for i in range(3):
+    print(i)","1, 2, 3 (each on its own line)","1, 2 (each on its own line)","0, 1, 2 (each on its own line)","0, 1, 2, 3 (each on its own line)",C,"range(3) produces 0, 1 and 2."
+Control Flow and Loops,TF,EASY,1,A while loop keeps running as long as its condition is true.,,,,,true,The condition is checked before each repeat.
+Control Flow and Loops,MCQ,MEDIUM,2,"What does this Python code print?
+
+count = 0
+while count < 3:
+    count += 1
+print(count)",4,3,2,0,B,The loop stops when count reaches 3.
+Control Flow and Loops,SHORT,MEDIUM,2,"What does this Python code print?
+
+total = 0
+for n in range(1, 5):
+    total += n
+print(total)",,,,,10,"range(1, 5) gives 1, 2, 3, 4, and their sum is 10."
+Control Flow and Loops,MULTI,MEDIUM,2,Select all loop statements that exist in Python.,while,for,foreach,do...while,"A,B",Python has no foreach or do...while loop.
+Control Flow and Loops,MCQ,HARD,3,"What does this Python code print?
+
+for i in range(5):
+    if i == 3:
+        break
+    print(i, end="" "")",3,0 1 2 4,0 1 2 3,0 1 2,D,"break stops the loop when i is 3, before 3 is printed."
+Functions and Scope,MCQ,EASY,1,Which keyword defines a function in Python?,function,def,define,func,B,Functions start with def.
+Functions and Scope,TF,EASY,1,A function can send a value back to the caller using return.,,,,,true,return ends the function and gives back a value.
+Functions and Scope,MCQ,EASY,1,"What does this Python code print?
+
+def add(a, b):
+    return a + b
+
+print(add(2, 3))",5,23,None,Error,A,The function returns 2 + 3 = 5.
+Functions and Scope,MCQ,MEDIUM,2,Where can a variable that is created inside a function normally be used?,Anywhere in the program,Only in other functions,Only inside that function,Only outside the function,C,This is called local scope.
+Functions and Scope,SHORT,MEDIUM,2,What is the name for a function that calls itself?,,,,,recursion|recursive function|recursive,This technique is called recursion.
+Functions and Scope,MULTI,MEDIUM,2,Select all benefits of using functions.,Programs no longer need variables,Code is better organised,Code can be reused,Programs are easier to test,"B,C,D",Functions still use variables.
+Functions and Scope,MCQ,HARD,3,"What does this Python code print?
+
+def f(n):
+    if n == 0:
+        return 1
+    return n * f(n - 1)
+
+print(f(4))",24,4,16,10,A,f(4) = 4 x 3 x 2 x 1 = 24.
+Object-Oriented Concepts,MCQ,EASY,1,What is a class in object-oriented programming?,A blueprint for creating objects,A kind of loop,A single object,A database,A,Objects are created from a class.
+Object-Oriented Concepts,TF,EASY,1,An object is an instance of a class.,,,,,true,Each object is one concrete example built from the class.
+Object-Oriented Concepts,MCQ,EASY,1,Which principle bundles data and methods together and restricts direct access to the data?,Recursion,Polymorphism,Compilation,Encapsulation,D,Encapsulation keeps data inside the object and exposes it through methods.
+Object-Oriented Concepts,MCQ,MEDIUM,2,What does inheritance allow?,A program to run faster,A class to reuse the properties and methods of another class,Two classes to share a name,A class to hide all its methods,B,A child class inherits from a parent class.
+Object-Oriented Concepts,SHORT,MEDIUM,2,What is the OOP principle called when the same method name behaves differently for different classes?,,,,,polymorphism,Polymorphism means 'many forms'.
+Object-Oriented Concepts,MULTI,MEDIUM,2,Select all core principles of object-oriented programming.,Compilation,Inheritance,Polymorphism,Encapsulation,"B,C,D","Compilation is a step in running programs, not an OOP principle."
+Object-Oriented Concepts,MCQ,HARD,3,What is method overriding?,A subclass provides its own version of a method defined in its parent class,Two methods with the same name but different parameters in one class,Hiding a class from other packages,Deleting a method from the parent class,A,Several methods with the same name but different parameters is overloading.
+OOP in Code,MCQ,EASY,1,"What does this Python code print?
+
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+d = Dog(""Rex"")
+print(d.name)",name,Error,Dog,Rex,D,"__init__ stores ""Rex"" in the object's name attribute."
+OOP in Code,MCQ,EASY,1,What is the name of the constructor method in a Python class?,__start__,__init__,constructor,__new_object__,B,Python calls __init__ when a new object is created.
+OOP in Code,TF,EASY,1,"In Java, the constructor of a class has the same name as the class.",,,,,true,A Java constructor has the class name and no return type.
+OOP in Code,MCQ,MEDIUM,2,"What does this Python code print?
+
+class Animal:
+    def speak(self):
+        return ""...""
+
+class Cat(Animal):
+    def speak(self):
+        return ""Meow""
+
+print(Cat().speak())",...,Meow,Animal,Error,B,"Cat overrides speak, so the Cat version runs."
+OOP in Code,SHORT,MEDIUM,2,Which Java keyword creates a new object? Complete the code: Dog d = ___ Dog();,,,,,new,The new keyword allocates the object and calls the constructor.
+OOP in Code,MULTI,MEDIUM,2,Select all valid access modifiers in Java.,friend,private,public,protected,"B,C,D",Java has no friend keyword.
+OOP in Code,MCQ,HARD,3,"What does this Java code print?
+
+class A { void show() { System.out.println(""A""); } }
+class B extends A { void show() { System.out.println(""B""); } }
+public class Main {
+    public static void main(String[] args) {
+        A obj = new B();
+        obj.show();
+    }
+}",It does not compile,B,AB,A,B,The method that runs depends on the real object type (B). This is runtime polymorphism.

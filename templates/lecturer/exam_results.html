@@ -27,7 +27,7 @@
     <table>
       <tr>
         <th>Student</th><th>Matric no.</th><th>Status</th><th>Score</th>
-        <th class="num">Tab</th><th class="num">Copy/paste</th><th class="num">Fullscreen</th><th class="num">Fast</th>
+        <th class="num">Tab</th><th class="num">Copy/paste</th><th class="num">Fullscreen</th><th class="num">Fast</th><th class="num">Camera</th>
         <th>Risk</th><th></th>
       </tr>
       {% for row in rows %}
@@ -40,6 +40,7 @@
         <td class="num">{{ row.copy }}</td>
         <td class="num">{{ row.fullscreen }}</td>
         <td class="num">{{ row.fast }}</td>
+        <td class="num">{{ row.camera }}</td>
         <td><span class="risk risk-{{ row.risk.level }}">{{ row.risk.level }}</span> <span class="note">{{ row.risk.points }} pts</span></td>
         <td><a href="{% url 'lecturer_attempt' row.attempt.id %}">Details</a></td>
       </tr>

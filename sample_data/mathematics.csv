@@ -1,0 +1,36 @@
+topic,type,difficulty,marks,question,option_a,option_b,option_c,option_d,correct,explanation
+Algebra,MCQ,EASY,1,Solve for x: 3x + 5 = 20,x = 4,x = 5,x = 7,x = 6,B,"3x = 15, so x = 5."
+Algebra,TF,EASY,1,(a + b)^2 is always equal to a^2 + b^2.,,,,,false,The correct expansion is a^2 + 2ab + b^2.
+Algebra,SHORT,EASY,1,Simplify: 3(x + 4) - 2x,,,,,x + 12|x+12|12 + x|12+x,3x + 12 - 2x = x + 12.
+Algebra,MCQ,MEDIUM,2,What are the roots of x^2 - 5x + 6 = 0?,2 and 3,-2 and -3,1 and 6,-1 and -6,A,x^2 - 5x + 6 = (x - 2)(x - 3).
+Algebra,SHORT,MEDIUM,2,What is the value of 2^5?,,,,,32,2 x 2 x 2 x 2 x 2 = 32.
+Algebra,MULTI,MEDIUM,2,Select all factors of x^2 - 9.,x + 9,x + 3,x - 3,x - 9,"B,C","x^2 - 9 = (x - 3)(x + 3), a difference of two squares."
+Algebra,MCQ,HARD,3,"If x + 1/x = 3, what is x^2 + 1/x^2?",7,5,9,11,A,"Squaring both sides gives x^2 + 2 + 1/x^2 = 9, so x^2 + 1/x^2 = 7."
+Trigonometry and Geometry,MCQ,EASY,1,What is the sum of the interior angles of a triangle?,270 degrees,360 degrees,90 degrees,180 degrees,D,The three interior angles of any triangle add up to 180 degrees.
+Trigonometry and Geometry,MCQ,EASY,1,What is the area of a circle of radius 7 cm? (Use pi = 22/7),308 square cm,49 square cm,44 square cm,154 square cm,D,Area = pi x r^2 = 22/7 x 49 = 154.
+Trigonometry and Geometry,TF,EASY,1,"In a right-angled triangle, the hypotenuse is the longest side.",,,,,true,"The hypotenuse is opposite the right angle, the largest angle, so it is the longest side."
+Trigonometry and Geometry,MCQ,MEDIUM,2,What is the value of sin 30 degrees?,1,1/2,sqrt(2)/2,sqrt(3)/2,B,sin 30 degrees = 1/2.
+Trigonometry and Geometry,MCQ,MEDIUM,2,A right-angled triangle has legs of 6 cm and 8 cm. How long is the hypotenuse?,9 cm,12 cm,10 cm,14 cm,C,"6^2 + 8^2 = 100, so the hypotenuse is 10 cm."
+Trigonometry and Geometry,SHORT,MEDIUM,2,Convert 180 degrees to radians. Give your answer in terms of pi.,,,,,pi|π|pi radians|π radians,180 degrees = pi radians.
+Trigonometry and Geometry,MCQ,HARD,3,Two angles of a triangle are 45 degrees and 65 degrees. What is the exterior angle at the third vertex?,115 degrees,70 degrees,135 degrees,110 degrees,D,The exterior angle equals the sum of the two remote interior angles: 45 + 65 = 110.
+Calculus,MCQ,EASY,1,What is the derivative of x^3 with respect to x?,x^3/3,x^2,3x^2,3x,C,Power rule: d/dx of x^n is n x^(n-1).
+Calculus,MCQ,EASY,1,What is the derivative of a constant?,Undefined,The constant itself,0,1,C,"A constant does not change, so its rate of change is 0."
+Calculus,TF,EASY,1,The integral of 2x with respect to x is x^2 + C.,,,,,true,Differentiating x^2 + C gives 2x.
+Calculus,MCQ,MEDIUM,2,What is the derivative of sin x?,cos x,-cos x,-sin x,tan x,A,d/dx of sin x is cos x.
+Calculus,SHORT,MEDIUM,2,Differentiate 5x^2 with respect to x.,,,,,10x|10 x,"The power 2 comes down: 5 x 2 = 10, and x^2 becomes x."
+Calculus,MULTI,MEDIUM,2,Select all correct statements.,The derivative of x^2 is x.,The derivative of ln x is 1/x.,The derivative of cos x is sin x.,The derivative of e^x is e^x.,"B,D","The derivative of cos x is -sin x, and the derivative of x^2 is 2x."
+Calculus,MCQ,HARD,3,What is the derivative of x^2 sin x?,2x sin x + x^2 cos x,2x sin x - x^2 cos x,x^2 cos x,2x cos x,A,"Product rule: (uv)' = u'v + uv', with u = x^2 and v = sin x."
+Probability and Statistics,MCQ,EASY,1,What is the probability of getting a head when a fair coin is tossed once?,0,1/2,1,1/4,B,"There are two equally likely outcomes, and one is a head."
+Probability and Statistics,MCQ,EASY,1,"What is the mean of 4, 6, 8 and 10?",6,7,8,28,B,(4 + 6 + 8 + 10) / 4 = 28 / 4 = 7.
+Probability and Statistics,SHORT,EASY,1,"What is the median of 3, 9, 5, 7 and 1?",,,,,5,"Sorted: 1, 3, 5, 7, 9. The middle value is 5."
+Probability and Statistics,MCQ,MEDIUM,2,A fair six-sided die is rolled once. What is the probability of getting a number greater than 4?,1/6,1/3,2/3,1/2,B,Only 5 and 6 qualify: 2/6 = 1/3.
+Probability and Statistics,TF,MEDIUM,2,The probability of an event can be greater than 1.,,,,,false,Probabilities always lie between 0 and 1.
+Probability and Statistics,MULTI,MEDIUM,2,Select all measures of central tendency.,Median,Range,Mean,Mode,"A,C,D","The range measures spread, not the centre."
+Probability and Statistics,MCQ,HARD,3,Two fair dice are rolled. What is the probability of getting at least one six?,12/36,25/36,11/36,10/36,C,"Of 36 outcomes, 25 contain no six, so 36 - 25 = 11 contain at least one six."
+Sets and Logic,MCQ,EASY,1,"If A = {1, 2, 3} and B = {3, 4, 5}, what is A union B?",{3},"{1, 2, 3}","{1, 2, 4, 5}","{1, 2, 3, 4, 5}",D,The union contains every element that is in A or in B.
+Sets and Logic,MCQ,EASY,1,"If A = {1, 2, 3} and B = {3, 4, 5}, what is A intersection B?","{1, 2}","{4, 5}",{3},"{1, 2, 3, 4, 5}",C,The intersection contains only the elements in both sets.
+Sets and Logic,TF,EASY,1,The empty set is a subset of every set.,,,,,true,"Every element of the empty set (there are none) is in any set, so it is a subset of all sets."
+Sets and Logic,MCQ,MEDIUM,2,What is the negation of the statement 'All students passed the test'?,At least one student passed the test,At least one student did not pass the test,No student passed the test,All students failed the test,B,"To deny 'all', it is enough that one case fails."
+Sets and Logic,SHORT,MEDIUM,2,How many subsets does a set with 4 elements have?,,,,,16,"A set with n elements has 2^n subsets, so 2^4 = 16."
+Sets and Logic,MULTI,MEDIUM,2,Select all statements that are always true (tautologies).,p OR NOT p,p IMPLIES p,p AND NOT p,p AND q,"A,B","'p AND NOT p' is always false, and 'p AND q' depends on p and q."
+Sets and Logic,MCQ,HARD,3,"If |A| = 12, |B| = 9 and |A intersection B| = 4, what is |A union B|?",17,25,13,21,A,|A union B| = 12 + 9 - 4 = 17.

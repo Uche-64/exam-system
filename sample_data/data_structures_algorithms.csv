@@ -1,0 +1,60 @@
+topic,type,difficulty,marks,question,option_a,option_b,option_c,option_d,correct,explanation
+Arrays and Lists,MCQ,EASY,1,"What does this Python code print?
+
+nums = [10, 20, 30, 40]
+print(nums[-1])",Error,30,10,40,D,Index -1 refers to the last element.
+Arrays and Lists,MCQ,EASY,1,"In Java, what is the index of the first element of an array?",1,0,It depends on the array size,-1,B,Java arrays are zero-indexed.
+Arrays and Lists,TF,EASY,1,"In Java, the size of an array cannot change after it is created.",,,,,true,A Java array has a fixed length. Use an ArrayList for a growing list.
+Arrays and Lists,MCQ,MEDIUM,2,"What does this Python code print?
+
+a = [1, 2, 3, 4, 5]
+print(a[1:4])","[2, 3, 4]","[2, 3, 4, 5]","[1, 2, 3, 4]","[1, 2, 3]",A,"The slice a[1:4] includes index 1 up to, but not including, index 4."
+Arrays and Lists,SHORT,MEDIUM,2,"In Java, what value does arr.length return for: int[] arr = {4, 8, 15, 16, 23, 42};",,,,,6,The array holds six elements.
+Arrays and Lists,MULTI,MEDIUM,2,Which of these expressions create a Python list?,"(1, 2, 3)","{1, 2, 3}",list(range(3)),"[1, 2, 3]","C,D","(1, 2, 3) is a tuple and {1, 2, 3} is a set."
+Arrays and Lists,MCQ,HARD,3,"What does this Python code print?
+
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)","[1, 2, 3, 4]","[1, 2, 3]",[4],Error,A,"b = a makes both names refer to the same list, so changing b also changes a."
+Stacks and Queues,MCQ,EASY,1,Which order of removal does a stack follow?,Smallest value first,"Last in, first out (LIFO)","First in, first out (FIFO)",Random order,B,The most recently added item is removed first.
+Stacks and Queues,MCQ,EASY,1,Which order of removal does a queue follow?,"Last in, first out (LIFO)",Largest value first,"First in, first out (FIFO)",Random order,C,The item that has waited longest is removed first.
+Stacks and Queues,TF,EASY,1,"In Java, calling remove() on a Queue (for example a LinkedList used as a queue) removes the element at the front.",,,,,true,remove() retrieves and removes the head of the queue.
+Stacks and Queues,MCQ,MEDIUM,2,"What does this Python code print?
+
+stack = []
+stack.append(1)
+stack.append(2)
+stack.append(3)
+print(stack.pop())",3,"[1, 2]",2,1,A,pop() removes and returns the last item added.
+Stacks and Queues,SHORT,MEDIUM,2,What is the name of the operation that adds an element to the top of a stack?,,,,,push,"Push adds an item, and pop removes the top item."
+Stacks and Queues,MULTI,MEDIUM,2,Select all tasks that are commonly solved with a stack.,Checking balanced brackets,Scheduling print jobs in the order they arrive,Managing function calls (the call stack),The undo feature in an editor,"A,C,D","A print queue is a queue, not a stack."
+Stacks and Queues,MCQ,HARD,3,What is the value of the postfix expression 5 3 2 * + ?,10,25,11,16,C,"3 2 * gives 6, and then 5 6 + gives 11."
+Linked Lists and Trees,MCQ,EASY,1,What does each node of a singly linked list contain?,Only data,A reference to the previous node only,Data and a reference to the next node,Data and references to two children,C,A singly linked list node stores its data and a link to the next node.
+Linked Lists and Trees,MCQ,EASY,1,What is the root of a tree?,"The top node, which has no parent",The last node added,The node with the largest value,A node with no children,A,Every other node can be reached from the root.
+Linked Lists and Trees,TF,EASY,1,"In a binary tree, each node has at most two children.",,,,,true,That is the definition of a binary tree.
+Linked Lists and Trees,MCQ,MEDIUM,2,Which traversal of a binary search tree visits the values in ascending order?,Postorder,Level order,Preorder,Inorder,D,"Inorder visits left subtree, node, then right subtree."
+Linked Lists and Trees,SHORT,MEDIUM,2,A full binary tree has 7 nodes. How many leaf nodes does it have?,,,,,4,A full binary tree with n nodes has (n + 1) / 2 leaves: (7 + 1) / 2 = 4.
+Linked Lists and Trees,MULTI,MEDIUM,2,Select all valid ways to traverse a binary tree.,Postorder,Random order,Level order,Inorder,"A,C,D",Random order is not a defined traversal.
+Linked Lists and Trees,MCQ,HARD,3,"The values 50, 30, 70, 20, 40, 60 are inserted into an empty binary search tree in that order. What is the preorder traversal?","50, 30, 20, 40, 70, 60","50, 30, 70, 20, 40, 60","20, 30, 40, 50, 60, 70","20, 40, 30, 60, 70, 50",A,"Preorder visits the root, then the left subtree, then the right subtree."
+Searching and Sorting,MCQ,EASY,1,What must be true about a list before binary search can be used on it?,It must contain only numbers,It must contain no duplicates,It must have an even length,It must be sorted,D,Binary search depends on the order of the elements.
+Searching and Sorting,TF,EASY,1,Linear search can be used on an unsorted list.,,,,,true,"Linear search checks each element in turn, so order does not matter."
+Searching and Sorting,MCQ,EASY,1,"What does this Java code print?
+
+int[] a = {5, 3, 8};
+Arrays.sort(a);
+System.out.println(a[0]);",3,0,5,8,A,"After sorting, the array is {3, 5, 8}, so a[0] is 3."
+Searching and Sorting,MCQ,MEDIUM,2,What is the worst-case time complexity of binary search?,O(1),O(log n),O(n),O(n log n),B,Each step halves the search range.
+Searching and Sorting,SHORT,MEDIUM,2,Which sorting algorithm repeatedly swaps adjacent elements that are in the wrong order?,,,,,bubble sort|bubblesort,This is bubble sort.
+Searching and Sorting,MULTI,MEDIUM,2,Select all sorting algorithms with an average time complexity of O(n log n).,Merge sort,Heap sort,Quick sort,Bubble sort,"A,B,C",Bubble sort averages O(n^2).
+Searching and Sorting,MCQ,HARD,3,Which of these sorting algorithms is stable and has O(n log n) worst-case time?,Quick sort,Selection sort,Heap sort,Merge sort,D,"Quick sort can reach O(n^2), heap sort is not stable, and selection sort is O(n^2)."
+Complexity and Algorithm Design,MCQ,EASY,1,What does Big-O notation describe?,The exact running time in seconds,The amount of code in a program,An upper bound on how an algorithm's running time grows with input size,The number of variables used,C,"Big-O describes growth rate, not exact time."
+Complexity and Algorithm Design,MCQ,EASY,1,What is the time complexity of accessing an array element by its index?,O(n^2),O(n),O(1),O(log n),C,"The position is computed directly, so the time is constant."
+Complexity and Algorithm Design,TF,EASY,1,An algorithm with O(n^2) time grows faster than one with O(n) time as n gets large.,,,,,true,Quadratic growth overtakes linear growth.
+Complexity and Algorithm Design,MCQ,MEDIUM,2,Two nested loops each run n times. What is the time complexity?,O(log n),O(n^3),O(n^2),O(n),C,The inner body runs n x n times.
+Complexity and Algorithm Design,SHORT,MEDIUM,2,"What is the time complexity of this Python code?
+
+for i in range(n):
+    print(i)",,,,,O(n)|n|linear,The loop body runs n times.
+Complexity and Algorithm Design,MULTI,MEDIUM,2,Select all algorithm design techniques.,Random guessing,Dynamic programming,Divide and conquer,Greedy method,"B,C,D",Random guessing is not a design technique.
+Complexity and Algorithm Design,MCQ,HARD,3,What is the solution of the recurrence T(n) = 2T(n/2) + n?,O(n),O(log n),O(n^2),O(n log n),D,"This is the merge sort recurrence, which solves to O(n log n)."

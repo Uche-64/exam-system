@@ -178,6 +178,7 @@ class ExamListView(APIView):
                 "total_questions": exam.total_questions(),
                 "state": state,
                 "attempt_id": attempt.id if attempt else None,
+                "camera_mode": exam.camera_mode,
             })
         return Response(data)
 
@@ -249,6 +250,7 @@ class AttemptView(APIView):
         return Response({
             "submitted": False,
             "attempt_id": attempt.id,
+            "camera_mode": attempt.exam.camera_mode,
             "exam": {"title": attempt.exam.title, "course_code": attempt.exam.course.code},
             "remaining_seconds": max(0, int((attempt_deadline(attempt) - now).total_seconds())),
             "questions": questions,

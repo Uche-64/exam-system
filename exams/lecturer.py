@@ -81,6 +81,7 @@ def _result_rows(exam):
             "copy": c.get("COPY_PASTE", 0),
             "fullscreen": c.get("FULLSCREEN_EXIT", 0),
             "fast": c.get("FAST_ANSWER", 0),
+            "camera": c.get("NO_FACE", 0) + c.get("MULTIPLE_FACES", 0) + c.get("CAMERA_OFF", 0),
             "risk": risk_for(c),
         })
     rows.sort(key=lambda r: (-r["risk"]["points"], r["student"].username.lower()))
@@ -136,7 +137,7 @@ def exam_csv(request, exam_id):
     writer.writerow([
         "username", "name", "matric_number", "status", "score", "total_marks", "percentage",
         "started_at", "submitted_at", "tab_switches", "copy_paste", "fullscreen_exits",
-        "fast_answers", "risk_points", "risk_level",
+        "fast_answers", "camera_flags", "risk_points", "risk_level",
     ])
     for r in _result_rows(exam):
         student, attempt = r["student"], r["attempt"]
@@ -147,7 +148,7 @@ def exam_csv(request, exam_id):
             "" if r["percentage"] is None else r["percentage"],
             attempt.started_at.isoformat(),
             attempt.submitted_at.isoformat() if attempt.submitted_at else "",
-            r["tab"], r["copy"], r["fullscreen"], r["fast"],
+            r["tab"], r["copy"], r["fullscreen"], r["fast"], r["camera"],
             r["risk"]["points"], r["risk"]["level"],
         ])
     return response
@@ -172,6 +173,12 @@ def _describe(flag, question_texts):
             f"Answered correctly in {d.get('seconds', '?')}s "
             f"(about {d.get('minimum_expected', '?')}s needed to read it): {text[:80]}"
         )
+    if flag.event_type == "NO_FACE":
+        return f"No face seen for {d.get('seconds', '?')}s"
+    if flag.event_type == "MULTIPLE_FACES":
+        return f"{d.get('faces', 'More than one')} faces seen for {d.get('seconds', '?')}s"
+    if flag.event_type == "CAMERA_OFF":
+        return f"Camera stopped or was not available ({d.get('reason', 'unknown')})"
     return ""
 
 

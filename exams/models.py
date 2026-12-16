@@ -90,6 +90,14 @@ class Exam(models.Model):
     randomize_questions = models.BooleanField(default=True)
     randomize_options = models.BooleanField(default=True)
 
+    class CameraMode(models.TextChoices):
+        OFF = "OFF", "Off"
+        OPTIONAL = "OPTIONAL", "Optional (student chooses)"
+        REQUIRED = "REQUIRED", "Required"
+
+    # Face check in the student's browser. Off by default.
+    camera_mode = models.CharField(max_length=8, choices=CameraMode.choices, default=CameraMode.OFF)
+
     def total_questions(self):
         return sum(rule.num_questions for rule in self.blueprint.all())
 

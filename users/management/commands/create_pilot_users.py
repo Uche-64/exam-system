@@ -11,7 +11,8 @@ ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
 class Command(BaseCommand):
-    help = "Create anonymous student accounts for a pilot exam and save their passwords to a CSV file."
+    help = ("Create anonymous student accounts for a pilot exam and save their passwords to a CSV file. "
+            "Accounts that already exist are only enrolled in the course, never changed.")
 
     def add_arguments(self, parser):
         parser.add_argument("--count", type=int, default=10, help="How many accounts to create")
@@ -31,8 +32,13 @@ class Command(BaseCommand):
         rows = []
         for i in range(1, options["count"] + 1):
             username = f"{options['prefix']}{i:02d}"
-            if User.objects.filter(username=username).exists():
-                self.stdout.write(f"Skipped {username}: it already exists")
+            existing = User.objects.filter(username=username).first()
+            if existing is not None:
+                if course and existing.role == "STUDENT":
+                    course.students.add(existing)
+                    self.stdout.write(f"{username} already exists: enrolled in {course.code}, password unchanged")
+                else:
+                    self.stdout.write(f"Skipped {username}: it already exists")
                 continue
             password = "".join(secrets.choice(ALPHABET) for _ in range(10))
             user = User.objects.create_user(
@@ -43,10 +49,14 @@ class Command(BaseCommand):
                 course.students.add(user)
             rows.append((username, password))
 
-        with open(options["out"], "w", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(["username", "password"])
-            writer.writerows(rows)
-        self.stdout.write(self.style.SUCCESS(
-            f"Created {len(rows)} account(s). Passwords saved to {options['out']} - keep that file private."
-        ))
+        if rows:
+            with open(options["out"], "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(["username", "password"])
+                writer.writerows(rows)
+            self.stdout.write(self.style.SUCCESS(
+                f"Created {len(rows)} account(s). Passwords saved to {options['out']} - keep that file private."
+            ))
+        else:
+            # Never overwrite an earlier credentials file: passwords cannot be recovered later.
+            self.stdout.write("No new accounts were created, so the credentials file was left unchanged.")

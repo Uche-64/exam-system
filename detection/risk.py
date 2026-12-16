@@ -10,6 +10,9 @@ WEIGHTS = {
     "FULLSCREEN_EXIT": 1,
     "COPY_PASTE": 1,
     "FAST_ANSWER": 3,
+    "NO_FACE": 2,
+    "MULTIPLE_FACES": 3,
+    "CAMERA_OFF": 2,
 }
 
 LABELS = {
@@ -17,6 +20,9 @@ LABELS = {
     "FULLSCREEN_EXIT": "Fullscreen exits",
     "COPY_PASTE": "Copy/paste attempts",
     "FAST_ANSWER": "Fast correct answers",
+    "NO_FACE": "No face seen",
+    "MULTIPLE_FACES": "More than one face seen",
+    "CAMERA_OFF": "Camera stopped or unavailable",
 }
 
 # Checked from the top: the first minimum the total reaches decides the level.
